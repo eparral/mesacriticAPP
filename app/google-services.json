@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "380349712092",
+    "project_id": "mesacriticaapp",
+    "storage_bucket": "mesacriticaapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:380349712092:android:de0d996b4522b1c8219619",
+        "android_client_info": {
+          "package_name": "cl.mesacritica.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAVDn6xLyE5Jhz_3SVuKVBrzljVrGkPGc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
