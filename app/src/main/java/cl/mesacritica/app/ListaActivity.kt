@@ -7,30 +7,52 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.ListenerRegistration
+
 class ListaActivity : AppCompatActivity() {
-    private val datos = listOf(
-        Visita("Mesa del Valle", "Comida casera", 2),
-        Visita("Sushi Central", "Buena atención", 1),
-        Visita("Pizza del Barrio", "Masa artesanal", 3),
-        Visita("Café Jardín", "Ambiente tranquilo", 4),
-        Visita("Rincón Marino", "Pescados frescos", 1)
-    )
+    private var escucha: ListenerRegistration? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_lista)
-        if (FirebaseAuth.getInstance().currentUser == null) {
-            startActivity(Intent(this, LoginActivity::class.java)); finish(); return
-        }
+        findViewById<RecyclerView>(R.id.recyclerVisitas).layoutManager = LinearLayoutManager(this)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val coleccion = misVisitas() ?: return salir(findViewById(R.id.btnSalir))
         val lista = findViewById<RecyclerView>(R.id.recyclerVisitas)
-        lista.layoutManager = LinearLayoutManager(this)
-        lista.adapter = VisitaAdapter(datos) { visita ->
-            val intent = Intent(this, DetalleActivity::class.java)
-            intent.putExtra("restaurante", visita.restaurante)
-            intent.putExtra("comentario", visita.comentario)
-            intent.putExtra("visitas", visita.visitas)
-            startActivity(intent)
+        val estado = findViewById<TextView>(R.id.estadoLista)
+        escucha = coleccion.addSnapshotListener { resultado, error ->
+            val datos = resultado?.documents.orEmpty().mapNotNull { it.visita() }
+                .sortedBy { it.restaurante.lowercase() }
+            estado.text = when {
+                error != null -> "No se pudieron leer las reseñas. Revisa Firestore y sus permisos."
+                datos.isEmpty() -> "Agrega tu primera reseña para empezar."
+                else -> ""
+            }
+            estado.visibility = if (datos.isEmpty()) View.VISIBLE else View.GONE
+            lista.adapter = VisitaAdapter(datos, { visita ->
+                coleccion.document(visita.id).update("visitas", FieldValue.increment(1L))
+                    .addOnFailureListener(this) {
+                        Toast.makeText(this, "No se pudo sumar la visita", Toast.LENGTH_LONG).show()
+                    }
+            }) { visita ->
+                startActivity(Intent(this, DetalleActivity::class.java)
+                    .putExtra("restaurante", visita.restaurante)
+                    .putExtra("comentario", visita.comentario)
+                    .putExtra("visitas", visita.visitas.toInt()))
+            }
         }
     }
+
+    override fun onStop() {
+        escucha?.remove()
+        escucha = null
+        super.onStop()
+    }
+
     fun agregar(view: View) { startActivity(Intent(this, AgregarActivity::class.java)) }
     fun abrirIA(view: View) { startActivity(Intent(this, IAActivity::class.java)) }
     fun salir(view: View) {

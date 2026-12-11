@@ -4,7 +4,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-class VisitaAdapter(private val datos: List<Visita>, private val abrir: (Visita) -> Unit) : RecyclerView.Adapter<VisitaAdapter.Fila>() {
+class VisitaAdapter(private val datos: List<Visita>, private val incrementar: (Visita) -> Unit, private val abrir: (Visita) -> Unit) : RecyclerView.Adapter<VisitaAdapter.Fila>() {
     class Fila(view: View) : RecyclerView.ViewHolder(view) {
         val nombre = view.findViewById<TextView>(R.id.txtNombreFila)
         val comentario = view.findViewById<TextView>(R.id.txtComentarioFila)
@@ -17,11 +17,11 @@ class VisitaAdapter(private val datos: List<Visita>, private val abrir: (Visita)
     override fun onBindViewHolder(holder: Fila, position: Int) {
         val visita = datos[position]
         holder.nombre.text = visita.restaurante
-        holder.comentario.text = visita.comentario
+        holder.comentario.text = listOf(visita.categoria, visita.comentario).filter { it.isNotBlank() }.joinToString(" · ")
         holder.visitas.text = "Visitas: ${visita.visitas}"
         holder.sumar.setOnClickListener {
             val i = holder.bindingAdapterPosition
-            if (i != RecyclerView.NO_POSITION) { datos[i].visitas++; notifyItemChanged(i) }
+            if (i != RecyclerView.NO_POSITION) incrementar(datos[i])
         }
         holder.itemView.setOnClickListener {
             val i = holder.bindingAdapterPosition

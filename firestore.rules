@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid}/visitas/{id} {
+      function propietario() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      allow read: if propietario();
+      allow create: if propietario()
+        && request.resource.data.keys().hasOnly(['restaurante','categoria','comentario','visitas'])
+        && request.resource.data.restaurante is string
+        && request.resource.data.restaurante.size() > 0
+        && request.resource.data.restaurante.size() <= 100
+        && request.resource.data.comentario is string
+        && request.resource.data.comentario.size() > 0
+        && request.resource.data.comentario.size() <= 600
+        && request.resource.data.categoria is string
+        && request.resource.data.categoria.size() <= 50
+        && request.resource.data.visitas is int && request.resource.data.visitas == 1;
+      allow update: if propietario()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visitas'])
+        && request.resource.data.visitas is int
+        && request.resource.data.visitas == resource.data.visitas + 1;
+    }
+  }
+}
