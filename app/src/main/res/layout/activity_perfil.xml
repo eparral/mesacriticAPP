@@ -1,0 +1,59 @@
+<ScrollView  android:layout_width="match_parent" android:layout_height="match_parent" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:fillViewport="true">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaTitulo" android:text="@string/perfil" />
+<com.google.android.material.card.MaterialCardView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Tarjeta">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView android:id="@+id/avatar" android:layout_width="80dp" android:layout_height="80dp" style="@style/MesaTitulo" android:gravity="center" android:layout_gravity="center" android:background="@drawable/avatar" android:textColor="@color/acento"/>
+<TextView android:id="@+id/nombrePerfil" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaTitulo" android:gravity="center"/>
+<TextView android:id="@+id/email" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:gravity="center"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/editarPerfil" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/editar_perfil" android:onClick="editarPerfil" />
+<LinearLayout android:id="@+id/formulario" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/nombre_completo" >
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtNombre" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPersonName|textCapWords" android:maxLength="100" />
+
+</com.google.android.material.textfield.TextInputLayout>
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:text="@string/tipo_visita" />
+<RadioGroup android:id="@+id/rgPreferencia" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<RadioButton android:id="@+id/rbComida" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/comida"/>
+<RadioButton android:id="@+id/rbServicio" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/servicio"/>
+
+</RadioGroup>
+<com.google.android.material.button.MaterialButton android:id="@+id/guardarPerfil" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/guardar_perfil" android:onClick="guardarPerfil" />
+
+</LinearLayout>
+
+</LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Tarjeta">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<TextView  android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/Nota" android:text="@string/total" />
+<TextView android:id="@+id/total" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/Etiqueta" android:gravity="end"/>
+
+</LinearLayout>
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<TextView  android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/Nota" android:text="@string/total_visitas" />
+<TextView android:id="@+id/total_visitas" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/Etiqueta" android:gravity="end"/>
+
+</LinearLayout>
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<TextView  android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/Nota" android:text="@string/media_notas" />
+<TextView android:id="@+id/media_notas" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/Etiqueta" android:gravity="end"/>
+
+</LinearLayout>
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<TextView  android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/Nota" android:text="@string/mas_frecuente" />
+<TextView android:id="@+id/mas_frecuente" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/Etiqueta" android:gravity="end"/>
+
+</LinearLayout>
+
+</LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.button.MaterialButton android:id="@+id/salir" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/salir" android:onClick="salir" />
+<com.google.android.material.button.MaterialButton android:id="@+id/volver" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/volver" android:onClick="volver" />
+
+</LinearLayout>
+
+</ScrollView>

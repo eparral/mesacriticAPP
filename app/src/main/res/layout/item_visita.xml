@@ -1,7 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true">
-    <TextView android:id="@+id/txtNombreFila" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/texto" android:textSize="18sp" android:textStyle="bold"/>
-    <TextView android:id="@+id/txtComentarioFila" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/texto"/>
-    <TextView android:id="@+id/txtVisitasFila" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/texto"/>
-    <Button android:id="@+id/btnSumar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+1"/>
+<com.google.android.material.card.MaterialCardView  android:layout_width="match_parent" android:layout_height="wrap_content" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Tarjeta" android:clickable="true" android:focusable="true">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" >
+<ImageView android:id="@+id/foto" android:layout_width="match_parent" android:layout_height="142dp" android:scaleType="centerCrop" android:src="@drawable/mesa" android:contentDescription="@string/ilustracion"/>
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="12dp">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<TextView android:id="@+id/tipoFila" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/Etiqueta" />
+<ImageButton android:id="@+id/marcar" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/corazon" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/favorito"/>
+
 </LinearLayout>
+<TextView android:id="@+id/txtNombreFila" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaTitulo" android:textSize="23sp"/>
+<TextView android:id="@+id/notaFila" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Etiqueta" />
+<TextView android:id="@+id/txtComentarioFila" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:maxLines="2" android:ellipsize="end"/>
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<TextView android:id="@+id/txtVisitasFila" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" style="@style/Nota" />
+<Button android:id="@+id/btnSumar" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Widget.Material3.Button.TonalButton" android:text="@string/suma"/>
+
+</LinearLayout>
+
+</LinearLayout>
+
+</LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

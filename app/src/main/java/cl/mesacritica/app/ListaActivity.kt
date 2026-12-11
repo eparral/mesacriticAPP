@@ -1,63 +1,114 @@
 package cl.mesacritica.app
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.*
-import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import com.google.firebase.auth.FirebaseAuth
+
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.ListenerRegistration
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.chip.*
+import com.google.firebase.firestore.*
 
-class ListaActivity : AppCompatActivity() {
+class ListaActivity : Pantalla(R.layout.activity_lista) {
     private var escucha: ListenerRegistration? = null
+    private var perfil: ListenerRegistration? = null
+    private var datos = emptyList<Visita>()
+    private var categoria: String? = null
+    private var favoritos = false
+    private var fallo = false
+    private val adaptador = VisitaAdapter({ visita ->
+        misVisitas()?.document(visita.id)?.update("visitas", FieldValue.increment(1L))
+            ?.addOnFailureListener(this) { aviso(R.string.fallo) }
+    }, { cambiarFavorito(it) }) {
+        startActivity(Intent(this, DetalleActivity::class.java).putExtra("id", it.id))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_lista)
-        findViewById<RecyclerView>(R.id.recyclerVisitas).layoutManager = LinearLayoutManager(this)
-    }
-
-    override fun onStart() {
-        super.onStart()
-        val coleccion = misVisitas() ?: return salir(findViewById(R.id.btnSalir))
-        val lista = findViewById<RecyclerView>(R.id.recyclerVisitas)
-        val estado = findViewById<TextView>(R.id.estadoLista)
-        escucha = coleccion.addSnapshotListener { resultado, error ->
-            val datos = resultado?.documents.orEmpty().mapNotNull { it.visita() }
-                .sortedBy { it.restaurante.lowercase() }
-            estado.text = when {
-                error != null -> "No se pudieron leer las reseñas. Revisa Firestore y sus permisos."
-                datos.isEmpty() -> "Agrega tu primera reseña para empezar."
-                else -> ""
+        findViewById<RecyclerView>(R.id.recyclerVisitas).apply {
+            layoutManager = LinearLayoutManager(this@ListaActivity)
+            adapter = adaptador
+        }
+        campo(R.id.consulta).doAfterTextChanged { filtrar() }
+        val grupo = findViewById<ChipGroup>(R.id.filtros)
+        val opciones = listOf(getString(R.string.todas)) + resources.getStringArray(R.array.categorias)
+        opciones.forEachIndexed { indice, nombre ->
+            val chip = Chip(this).apply {
+                id = View.generateViewId()
+                text = nombre
+                isCheckable = true
+                setOnClickListener {
+                    categoria = nombre.takeIf { indice > 0 }
+                    filtrar()
+                }
             }
-            estado.visibility = if (datos.isEmpty()) View.VISIBLE else View.GONE
-            lista.adapter = VisitaAdapter(datos, { visita ->
-                coleccion.document(visita.id).update("visitas", FieldValue.increment(1L))
-                    .addOnFailureListener(this) {
-                        Toast.makeText(this, "No se pudo sumar la visita", Toast.LENGTH_LONG).show()
-                    }
-            }) { visita ->
-                startActivity(Intent(this, DetalleActivity::class.java)
-                    .putExtra("id", visita.id)
-                    .putExtra("comentario", visita.comentario)
-                    .putExtra("visitas", visita.visitas.toInt()))
+            grupo.addView(chip)
+            if (indice == 0) grupo.check(chip.id)
+        }
+        findViewById<BottomNavigationView>(R.id.barra).setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.asistente -> {
+                    startActivity(Intent(this, IAActivity::class.java))
+                    false
+                }
+                R.id.perfil -> {
+                    startActivity(Intent(this, PerfilActivity::class.java))
+                    false
+                }
+                else -> {
+                    favoritos = item.itemId == R.id.favoritos
+                    filtrar()
+                    true
+                }
             }
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        val usuario = FirebaseAuth.getInstance().currentUser ?: return finish()
+        perfil = miPerfil()?.addSnapshotListener { doc, _ ->
+            val nombre = doc?.getString("nombre") ?: usuario.email.orEmpty().substringBefore('@')
+            findViewById<TextView>(R.id.saludo).text = getString(R.string.hola, nombre.substringBefore(' '))
+        }
+        escucha = misVisitas()?.addSnapshotListener { resultado, error ->
+            fallo = error != null
+            datos = resultado?.documents.orEmpty().mapNotNull { it.visita() }
+                .sortedBy { it.restaurante.lowercase() }
+            filtrar()
+        }
+    }
+
+    private fun filtrar() {
+        val consulta = texto(R.id.consulta)
+        val filas = datos.filter {
+            (!favoritos || it.favorito) && (categoria == null || categoria == it.categoria)
+                && it.restaurante.contains(consulta, ignoreCase = true)
+        }
+        findViewById<TextView>(R.id.encabezado).setText(
+            if (favoritos) R.string.favoritos else R.string.titulo_inicio)
+        findViewById<TextView>(R.id.estadoLista).apply {
+            isVisible = filas.isEmpty()
+            setText(when {
+                fallo -> R.string.fallo
+                favoritos && datos.none { it.favorito } -> R.string.sin_fav
+                datos.isEmpty() -> R.string.primer
+                else -> R.string.vacio
+            })
+        }
+        adaptador.submitList(filas)
+    }
+
     override fun onStop() {
         escucha?.remove()
-        escucha = null
+        perfil?.remove()
         super.onStop()
     }
 
-    fun agregar(view: View) { startActivity(Intent(this, AgregarActivity::class.java)) }
-    fun abrirIA(view: View) { startActivity(Intent(this, IAActivity::class.java)) }
-    fun salir(view: View) {
-        FirebaseAuth.getInstance().signOut()
-        startActivity(Intent(this, LoginActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
-        finish()
-    }
+    fun agregar(view: View) = startActivity(Intent(this, AgregarActivity::class.java))
 }

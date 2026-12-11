@@ -1,0 +1,6 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/inicio" android:title="@string/inicio" android:icon="@drawable/casa"/>
+    <item android:id="@+id/favoritos" android:title="@string/favoritos" android:icon="@drawable/corazon"/>
+    <item android:id="@+id/asistente" android:title="@string/asistente" android:icon="@drawable/brillo"/>
+    <item android:id="@+id/perfil" android:title="@string/perfil" android:icon="@drawable/persona"/>
+</menu>
