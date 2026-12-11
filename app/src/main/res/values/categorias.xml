@@ -1,0 +1,12 @@
+<resources>
+<string-array name="categorias">
+    <item>Comida chilena</item>
+    <item>Sushi</item>
+    <item>Pizza</item>
+    <item>Cafetería</item>
+    <item>Vegetariana</item>
+    <item>Italiana</item>
+    <item>Peruana</item>
+    <item>Otra</item>
+</string-array>
+</resources>

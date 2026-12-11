@@ -1,17 +1,78 @@
 package cl.mesacritica.app
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.*
-import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import com.google.firebase.auth.FirebaseAuth
-class DetalleActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_detalle)
-        findViewById<TextView>(R.id.txtRestaurante).text = intent.getStringExtra("restaurante").orEmpty()
-        findViewById<TextView>(R.id.txtComentario).text = intent.getStringExtra("comentario").orEmpty()
-        findViewById<TextView>(R.id.txtPuntaje).text = "Visitas: ${intent.getIntExtra("visitas", 0)}"
+
+import android.net.Uri
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.firebase.firestore.ListenerRegistration
+
+class DetalleActivity : Pantalla(R.layout.activity_detalle) {
+    private var actual: Visita? = null
+    private var escucha: ListenerRegistration? = null
+
+    override fun onStart() {
+        super.onStart()
+        val id = intent.getStringExtra("id") ?: return finish()
+        val documento = misVisitas()?.document(id) ?: return finish()
+        escucha = documento.addSnapshotListener { snapshot, error ->
+            val dato = snapshot?.visita()
+            if (dato == null) {
+                if (error != null) aviso(R.string.fallo)
+                finish()
+            } else mostrar(dato)
+        }
     }
-    fun volver(view: View) { finish() }
+
+    private fun mostrar(dato: Visita) {
+        actual = dato
+        findViewById<ImageView>(R.id.foto).setImageResource(dato.foto)
+        findViewById<TextView>(R.id.txtRestaurante).text = dato.restaurante
+        findViewById<TextView>(R.id.categoria).text = dato.categoria
+        findViewById<TextView>(R.id.nota).text = dato.nota(this)
+        findViewById<TextView>(R.id.datos).text = getString(R.string.detalle_datos,
+            dato.contador(this), dato.costo(this), getString(R.string.fecha),
+            dato.fecha.ifBlank { getString(R.string.sin_fecha) })
+        findViewById<TextView>(R.id.txtComentario).text = dato.comentario
+        findViewById<TextView>(R.id.direccionDetalle).text =
+            dato.direccion.ifBlank { getString(R.string.sin_direccion) }
+        findViewById<View>(R.id.mapas).isEnabled = dato.direccion.isNotBlank()
+        findViewById<Button>(R.id.favorito).setText(if (dato.favorito) R.string.quitar else R.string.favorito)
+    }
+
+    override fun onStop() {
+        escucha?.remove()
+        super.onStop()
+    }
+
+    fun mapas(view: View) {
+        val destino = Uri.encode(actual?.direccion ?: return)
+        val url = Uri.parse("https://www.google.com/maps/search/?api=1&query=$destino")
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, url))
+        } catch (_: android.content.ActivityNotFoundException) {
+            aviso(R.string.sin_mapa)
+        }
+    }
+
+    fun favorito(view: View) { actual?.let { cambiarFavorito(it) } }
+
+    fun editar(view: View) {
+        startActivity(Intent(this, AgregarActivity::class.java).putExtra("id", actual?.id ?: return))
+    }
+
+    fun eliminar(view: View) {
+        val documento = misVisitas()?.document(actual?.id ?: return) ?: return
+        MaterialAlertDialogBuilder(this).setMessage(R.string.confirmar_borrar)
+            .setPositiveButton(R.string.eliminar) { _, _ ->
+                documento.delete().addOnFailureListener {
+                    Toast.makeText(applicationContext, R.string.fallo, Toast.LENGTH_LONG).show()
+                }
+            }.setNegativeButton(R.string.cancelar, null).show()
+    }
 }

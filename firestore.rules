@@ -1,26 +1,42 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /usuarios/{uid}/visitas/{id} {
+    match /usuarios/{uid} {
       function propietario() {
         return request.auth != null && request.auth.uid == uid;
       }
-      allow read: if propietario();
-      allow create: if propietario()
-        && request.resource.data.keys().hasOnly(['restaurante','categoria','comentario','visitas'])
-        && request.resource.data.restaurante is string
-        && request.resource.data.restaurante.size() > 0
-        && request.resource.data.restaurante.size() <= 100
-        && request.resource.data.comentario is string
-        && request.resource.data.comentario.size() > 0
-        && request.resource.data.comentario.size() <= 600
-        && request.resource.data.categoria is string
-        && request.resource.data.categoria.size() <= 50
-        && request.resource.data.visitas is int && request.resource.data.visitas == 1;
-      allow update: if propietario()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visitas'])
-        && request.resource.data.visitas is int
-        && request.resource.data.visitas == resource.data.visitas + 1;
+      function texto(valor, limite) {
+        return valor is string && valor.size() > 0 && valor.size() <= limite;
+      }
+      function perfil(d) {
+        return d.keys().hasOnly(['nombre','preferencia'])
+          && texto(d.nombre, 100) && d.preferencia in ['Comida','Servicio'];
+      }
+      allow get: if propietario();
+      allow create, update: if propietario() && perfil(request.resource.data);
+
+      match /visitas/{id} {
+        function valida(d) {
+          return d.keys().hasOnly(['restaurante','categoria','comentario','visitas',
+              'direccion','precio','fecha','estrellas','favorito'])
+            && texto(d.restaurante, 100) && texto(d.comentario, 600)
+            && d.categoria is string && d.categoria.size() <= 50
+            && d.visitas is int && d.visitas >= 1
+            && d.get('favorito', false) is bool
+            && texto(d.get('direccion', '-'), 100)
+            && d.get('precio', 1) is int && d.get('precio', 1) > 0 && d.get('precio', 1) <= 999999999
+            && d.get('estrellas', 1) is int && d.get('estrellas', 1) >= 1
+            && d.get('estrellas', 1) <= 5
+            && d.get('fecha', '01/01/2000').matches('[0-9]{2}/[0-9]{2}/[0-9]{4}');
+        }
+        allow read, delete: if propietario();
+        allow create: if propietario() && valida(request.resource.data)
+          && request.resource.data.visitas == 1;
+        allow update: if propietario() && valida(request.resource.data)
+          && (request.resource.data.visitas == resource.data.visitas ||
+             (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visitas'])
+              && request.resource.data.visitas == resource.data.visitas + 1));
+      }
     }
   }
 }

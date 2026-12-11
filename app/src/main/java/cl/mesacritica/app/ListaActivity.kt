@@ -40,7 +40,7 @@ class ListaActivity : AppCompatActivity() {
                     }
             }) { visita ->
                 startActivity(Intent(this, DetalleActivity::class.java)
-                    .putExtra("restaurante", visita.restaurante)
+                    .putExtra("id", visita.id)
                     .putExtra("comentario", visita.comentario)
                     .putExtra("visitas", visita.visitas.toInt()))
             }

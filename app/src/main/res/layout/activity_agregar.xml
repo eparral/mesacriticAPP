@@ -1,13 +1,33 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/fondo">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
-<TextView android:id="@+id/txtagregar_titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="@string/agregar_titulo" style="@style/MesaTitulo"/>
-<EditText android:id="@+id/edtRestaurante" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/restaurante" android:maxLength="100" android:inputType="text" android:minHeight="52dp" android:textColor="@color/texto" android:textColorHint="@color/secundario" android:layout_marginTop="8dp" />
+<ScrollView  android:layout_width="match_parent" android:layout_height="match_parent" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:fillViewport="true">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView android:id="@+id/titulo" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaTitulo" android:text="@string/agregar_titulo" />
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/restaurante" >
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtRestaurante" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapWords" android:maxLength="100" />
+
+</com.google.android.material.textfield.TextInputLayout>
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:text="@string/categoria" />
 <Spinner android:id="@+id/spinnerCategoria" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"/>
-<com.google.android.material.button.MaterialButton android:id="@+id/btnGuardar" android:onClick="buscar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="Buscar en mis reseñas"/>
-<TextView android:id="@+id/resultados" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/texto" android:paddingVertical="10dp"/>
-<EditText android:id="@+id/comentarioNuevo" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:inputType="textMultiLine" android:hint="Tu reseña" android:maxLength="600" android:textColor="@color/texto" android:textColorHint="@color/secundario"/>
-<com.google.android.material.button.MaterialButton android:id="@+id/guardarNueva" android:onClick="guardar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="Guardar reseña"/>
-<com.google.android.material.button.MaterialButton android:id="@+id/btnCancelar" android:onClick="volver" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/cancelar"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/buscar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/buscar" android:onClick="buscar" />
+<TextView android:id="@+id/resultados" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:visibility="gone"/>
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/direccion" >
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/direccion" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" android:maxLength="100" />
+
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/comentario" >
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/comentarioNuevo" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences|textMultiLine" android:maxLength="600" android:minLines="3"/>
+
+</com.google.android.material.textfield.TextInputLayout>
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:text="@string/calificacion" />
+<RatingBar android:id="@+id/estrellas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:numStars="5" android:stepSize="1" android:progressTint="@color/acento"/>
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/precio" >
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/precio" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="9" />
+
+</com.google.android.material.textfield.TextInputLayout>
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:text="@string/fecha" />
+<com.google.android.material.button.MaterialButton android:id="@+id/fecha" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.Material3.Button.OutlinedButton" android:text="@string/fecha" android:onClick="fecha" />
+<com.google.android.material.button.MaterialButton android:id="@+id/guardar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/guardar" android:onClick="guardar" />
+<com.google.android.material.button.MaterialButton android:id="@+id/volver" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/cancelar" android:onClick="volver" />
+
 </LinearLayout>
+
 </ScrollView>

@@ -10,6 +10,11 @@ abstract class Pantalla(layout: Int) : AppCompatActivity(layout) {
     override fun onCreate(savedInstanceState: Bundle?) {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         super.onCreate(savedInstanceState)
+        val claro = resources.configuration.uiMode and 48 != 32
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = claro
+            isAppearanceLightNavigationBars = claro
+        }
         val raiz = findViewById<View>(android.R.id.content)
         ViewCompat.setOnApplyWindowInsetsListener(raiz) { vista, insets ->
             val borde = insets.getInsets(WindowInsetsCompat.Type.systemBars() or

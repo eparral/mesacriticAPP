@@ -1,5 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/fondo">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
-<TextView android:id="@+id/txtdetalle_titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="@string/detalle_titulo" style="@style/MesaTitulo"/><TextView android:id="@+id/txtRestaurante" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/detalle_nombre" android:textColor="@color/texto" android:textSize="16sp" android:layout_marginTop="14dp" /><TextView android:id="@+id/txtPuntaje" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/detalle_puntaje" android:textColor="@color/texto" android:textSize="16sp" android:layout_marginTop="14dp" /><TextView android:id="@+id/txtComentario" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/detalle_descripcion" android:textColor="@color/texto" android:textSize="16sp" android:layout_marginTop="14dp" /><com.google.android.material.button.MaterialButton android:id="@+id/btnVolverLista" android:onClick="volver" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/volver_lista"/>
-</LinearLayout></ScrollView>
+<ScrollView  android:layout_width="match_parent" android:layout_height="match_parent" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:fillViewport="true">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<ImageView android:id="@+id/foto" android:layout_width="match_parent" android:layout_height="220dp" android:scaleType="centerCrop" android:src="@drawable/mesa" android:contentDescription="@string/ilustracion"/>
+<com.google.android.material.card.MaterialCardView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Tarjeta">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView android:id="@+id/categoria" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Etiqueta" />
+<TextView android:id="@+id/txtRestaurante" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaTitulo" />
+<TextView android:id="@+id/nota" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Etiqueta" />
+<TextView android:id="@+id/datos" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" />
+<TextView android:id="@+id/txtComentario" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" />
+<TextView android:id="@+id/direccionDetalle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" />
+<com.google.android.material.button.MaterialButton android:id="@+id/mapas" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/mapas" android:onClick="mapas" />
+<com.google.android.material.button.MaterialButton android:id="@+id/favorito" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/favorito" android:onClick="favorito" />
+
+</LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.button.MaterialButton android:id="@+id/editar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/editar" android:onClick="editar" />
+<com.google.android.material.button.MaterialButton android:id="@+id/eliminar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/eliminar" android:onClick="eliminar" />
+<com.google.android.material.button.MaterialButton android:id="@+id/volver" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/volver_lista" android:onClick="volver" />
+
+</LinearLayout>
+
+</ScrollView>
