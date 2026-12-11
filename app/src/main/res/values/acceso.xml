@@ -1,0 +1,24 @@
+<resources>
+    <string name="bienvenida">Qué gusto verte</string>
+    <string name="bajada">Tus mesas favoritas, siempre a mano.</string>
+    <string name="registro_nuevo">¿Primera vez? Crea tu cuenta</string>
+    <string name="recuperar">Olvidé mi contraseña</string>
+    <string name="revisa">Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.</string>
+    <string name="err_mail">Ingresa un correo válido</string>
+    <string name="err_clave">Usa al menos 6 caracteres</string>
+    <string name="err_login">Revisa tu correo y contraseña.</string>
+    <string name="red">No se pudo conectar. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="nombre_completo">Nombre completo</string>
+    <string name="falta_nombre">Escribe tu nombre</string>
+    <string name="distintas">Las contraseñas no coinciden</string>
+    <string name="duplicado">Este correo ya tiene una cuenta</string>
+    <string name="acepta">Acepta los términos para continuar</string>
+    <string name="elige">Selecciona una preferencia</string>
+    <string name="debil">Seguridad baja</string>
+    <string name="media">Seguridad media</string>
+    <string name="alta">Seguridad alta</string>
+    <string name="error_cuenta">No se pudo crear la cuenta. Revisa los datos y la conexión.</string>
+    <string name="error_perfil">Cuenta creada. Completa tu perfil cuando tengas conexión y permisos.</string>
+    <string name="ilustracion">Fotografía gastronómica ilustrativa</string>
+    <string name="limite">Demasiados intentos. Vuelve a probar más tarde.</string>
+</resources>

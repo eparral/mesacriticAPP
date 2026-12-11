@@ -1,5 +1,35 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/fondo">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
-<ImageView android:id="@+id/imgLogo" android:layout_width="88dp" android:layout_height="88dp" android:src="@drawable/ic_mesa" android:contentDescription="@string/logo_desc" android:layout_gravity="center_horizontal"/><TextView android:id="@+id/txtlogin_titulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="@string/login_titulo" style="@style/MesaTitulo"/><EditText android:id="@+id/edtCorreo" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/correo" android:inputType="textEmailAddress" android:minHeight="52dp" android:textColor="@color/texto" android:textColorHint="@color/secundario" android:layout_marginTop="8dp" /><EditText android:id="@+id/edtClave" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/clave" android:inputType="textPassword" android:minHeight="52dp" android:textColor="@color/texto" android:textColorHint="@color/secundario" android:layout_marginTop="8dp" /><com.google.android.material.button.MaterialButton android:id="@+id/btnIngresar" android:onClick="ingresar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/ingresar"/><com.google.android.material.button.MaterialButton android:id="@+id/btnIrRegistro" android:onClick="irRegistro" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/crear_cuenta"/>
-</LinearLayout></ScrollView>
+<ScrollView  android:layout_width="match_parent" android:layout_height="match_parent" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:fillViewport="true">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+<ImageView  android:layout_width="56dp" android:layout_height="56dp" android:src="@drawable/ic_mesa" android:contentDescription="@string/logo_desc" android:layout_marginEnd="12dp"/>
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaTitulo" android:text="@string/app_name" />
+
+</LinearLayout>
+<com.google.android.material.card.MaterialCardView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Tarjeta">
+<ImageView  android:layout_width="match_parent" android:layout_height="140dp" android:src="@drawable/mesa" android:scaleType="centerCrop" android:contentDescription="@string/ilustracion"/>
+
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Tarjeta">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaTitulo" android:text="@string/bienvenida" />
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:text="@string/bajada" />
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/correo" app:startIconDrawable="@drawable/correo" >
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtCorreo" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textEmailAddress" android:maxLength="254" />
+
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/clave" app:startIconDrawable="@drawable/candado" app:endIconMode="password_toggle">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtClave" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:maxLength="128" />
+
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.button.MaterialButton android:id="@+id/recuperar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/recuperar" android:onClick="recuperar" />
+<ProgressBar android:id="@+id/carga" android:layout_width="36dp" android:layout_height="36dp" android:visibility="gone" android:layout_gravity="center"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/ingresar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/ingresar" android:onClick="ingresar" />
+
+</LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.button.MaterialButton android:id="@+id/irRegistro" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/registro_nuevo" android:onClick="irRegistro" />
+
+</LinearLayout>
+
+</ScrollView>

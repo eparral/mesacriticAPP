@@ -1,5 +1,35 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/fondo">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
-<TextView android:id="@+id/txtregistrarse" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="@string/registrarse" style="@style/MesaTitulo"/><EditText android:id="@+id/edtNombre" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/nombre" android:inputType="text" android:minHeight="52dp" android:textColor="@color/texto" android:textColorHint="@color/secundario" android:layout_marginTop="8dp" /><EditText android:id="@+id/edtCorreoRegistro" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/correo" android:inputType="textEmailAddress" android:minHeight="52dp" android:textColor="@color/texto" android:textColorHint="@color/secundario" android:layout_marginTop="8dp" /><EditText android:id="@+id/edtClaveRegistro" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/clave" android:inputType="textPassword" android:minHeight="52dp" android:textColor="@color/texto" android:textColorHint="@color/secundario" android:layout_marginTop="8dp" /><EditText android:id="@+id/edtConfirmarClave" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/confirmar" android:inputType="textPassword" android:minHeight="52dp" android:textColor="@color/texto" android:textColorHint="@color/secundario" android:layout_marginTop="8dp" /><TextView android:id="@+id/txtPregunta" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/tipo_visita" android:textColor="@color/texto" android:textSize="16sp" android:layout_marginTop="14dp" /><RadioGroup android:id="@+id/rgPreferencia" android:layout_width="match_parent" android:layout_height="wrap_content" > <RadioButton android:id="@+id/rbComida" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/comida" android:textColor="@color/texto"/> <RadioButton android:id="@+id/rbServicio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/servicio" android:textColor="@color/texto"/></RadioGroup><CheckBox android:id="@+id/chkTerminos" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/terminos" android:textColor="@color/texto"/><com.google.android.material.button.MaterialButton android:id="@+id/btnCrearCuenta" android:onClick="crearCuenta" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/registrar"/><com.google.android.material.button.MaterialButton android:id="@+id/btnVolver" android:onClick="volver" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/volver"/>
-</LinearLayout></ScrollView>
+<ScrollView  android:layout_width="match_parent" android:layout_height="match_parent" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:fillViewport="true">
+<LinearLayout  android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaTitulo" android:text="@string/crear_cuenta" />
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/nombre_completo" >
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtNombre" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPersonName|textCapWords" android:maxLength="100" />
+
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/correo" app:startIconDrawable="@drawable/correo" >
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtCorreo" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textEmailAddress" android:maxLength="254" />
+
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/clave" app:startIconDrawable="@drawable/candado" app:endIconMode="password_toggle">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtClave" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:maxLength="128" />
+
+</com.google.android.material.textfield.TextInputLayout>
+<ProgressBar android:id="@+id/nivel" android:layout_width="match_parent" android:layout_height="wrap_content" style="?android:attr/progressBarStyleHorizontal" android:max="3"/>
+<TextView android:id="@+id/seguridad" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:text="@string/debil" />
+<com.google.android.material.textfield.TextInputLayout  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Campo" android:hint="@string/confirmar" app:startIconDrawable="@drawable/candado" app:endIconMode="password_toggle">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/edtConfirmarClave" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:maxLength="128" />
+
+</com.google.android.material.textfield.TextInputLayout>
+<TextView  android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:text="@string/tipo_visita" />
+<RadioGroup android:id="@+id/rgPreferencia" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<RadioButton android:id="@+id/rbComida" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/comida"/>
+<RadioButton android:id="@+id/rbServicio" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/servicio"/>
+
+</RadioGroup>
+<CheckBox android:id="@+id/chkTerminos" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/terminos"/>
+<ProgressBar android:id="@+id/carga" android:layout_width="36dp" android:layout_height="36dp" android:visibility="gone" android:layout_gravity="center"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/crearCuenta" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/MesaBoton" android:text="@string/registrar" android:onClick="crearCuenta" />
+<com.google.android.material.button.MaterialButton android:id="@+id/volver" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Enlace" android:text="@string/volver" android:onClick="volver" />
+
+</LinearLayout>
+
+</ScrollView>

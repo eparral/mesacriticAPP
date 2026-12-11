@@ -1,3 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?><resources>
-<color name="primario">#146C57</color><color name="primario_oscuro">#0D493B</color><color name="fondo">#F6FAF8</color><color name="fondo_tarjeta">#FFFFFF</color><color name="texto">#19352F</color><color name="secundario">#58736B</color><color name="acento">#E7BA53</color>
+<resources>
+<color name="primario">#10533E</color>
+<color name="primario_oscuro">#103C30</color>
+<color name="fondo">#FBF8F1</color>
+<color name="fondo_tarjeta">#FFFFFF</color>
+<color name="texto">#163629</color>
+<color name="secundario">#56675D</color>
+<color name="acento">#B54312</color>
+<color name="suave">#FFE4D2</color>
+<color name="sobre">#FFFFFF</color>
 </resources>
