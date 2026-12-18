@@ -8,7 +8,7 @@
 
 </com.google.android.material.textfield.TextInputLayout>
 <HorizontalScrollView  android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
-<com.google.android.material.chip.ChipGroup android:id="@+id/filtros" android:layout_width="match_parent" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true"/>
+<com.google.android.material.chip.ChipGroup android:id="@+id/filtros" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true"/>
 
 </HorizontalScrollView>
 <TextView android:id="@+id/estadoLista" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Nota" android:text="@string/cargando" />

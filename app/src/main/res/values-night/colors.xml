@@ -1,6 +1,5 @@
 <resources>
 <color name="primario">#98DEBC</color>
-<color name="primario_oscuro">#103C30</color>
 <color name="fondo">#101B17</color>
 <color name="fondo_tarjeta">#1D2C25</color>
 <color name="texto">#F8F6ED</color>

@@ -9,6 +9,7 @@ import androidx.core.widget.doAfterTextChanged
 import com.google.firebase.auth.FirebaseAuth
 
 import android.net.Uri
+import androidx.core.net.toUri
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.ListenerRegistration
 
@@ -54,7 +55,7 @@ class DetalleActivity : Pantalla(R.layout.activity_detalle) {
 
     fun mapas(view: View) {
         val destino = Uri.encode(actual?.direccion ?: return)
-        val url = Uri.parse("https://www.google.com/maps/search/?api=1&query=$destino")
+        val url = "https://www.google.com/maps/search/?api=1&query=$destino".toUri()
         try {
             startActivity(Intent(Intent.ACTION_VIEW, url))
         } catch (_: android.content.ActivityNotFoundException) {

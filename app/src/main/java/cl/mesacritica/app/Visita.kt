@@ -26,8 +26,11 @@ data class Visita(
         NumberFormat.getCurrencyInstance(Locale("es", "CL")).format(it)
     } ?: c.getString(R.string.sin_precio)
 
-    fun contador(c: Context) = if (visitas == 1L) c.getString(R.string.una)
-        else c.getString(R.string.veces, visitas)
+    fun contador(c: Context) = c.resources.getQuantityString(
+        R.plurals.visitas_contador,
+        visitas.coerceIn(0L, Int.MAX_VALUE.toLong()).toInt(),
+        visitas
+    )
 }
 
 fun miPerfil() = FirebaseAuth.getInstance().currentUser?.let {

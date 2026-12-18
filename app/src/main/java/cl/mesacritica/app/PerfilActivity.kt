@@ -9,6 +9,7 @@ import androidx.core.widget.doAfterTextChanged
 import com.google.firebase.auth.FirebaseAuth
 
 import com.google.firebase.firestore.SetOptions
+import java.text.NumberFormat
 
 class PerfilActivity : Pantalla(R.layout.activity_perfil) {
     private val formulario get() = findViewById<View>(R.id.formulario)
@@ -34,8 +35,9 @@ class PerfilActivity : Pantalla(R.layout.activity_perfil) {
             val cantidad = datos.distinctBy { it.restaurante.trim().lowercase() }.size
             val promedio = datos.mapNotNull { it.estrellas }.average()
             val favorita = datos.groupingBy { it.categoria }.eachCount().maxByOrNull { it.value }?.key
-            findViewById<TextView>(R.id.total).text = cantidad.toString()
-            findViewById<TextView>(R.id.total_visitas).text = datos.sumOf { it.visitas }.toString()
+            val formatoEntero = NumberFormat.getIntegerInstance()
+            findViewById<TextView>(R.id.total).text = formatoEntero.format(cantidad)
+            findViewById<TextView>(R.id.total_visitas).text = formatoEntero.format(datos.sumOf { it.visitas })
             findViewById<TextView>(R.id.media_notas).text = if (promedio.isNaN())
                 getString(R.string.sin_nota) else "%.1f / 5".format(promedio)
             findViewById<TextView>(R.id.mas_frecuente).text = favorita ?: getString(R.string.sin_dato)

@@ -8,8 +8,10 @@
     <string name="precio_invalido">Ingresa un precio mayor que cero</string>
     <string name="sin_dato">Sin datos</string>
     <string name="sin_nota">Sin calificar</string>
-    <string name="veces">%1$d visitas</string>
-    <string name="una">1 visita</string>
+    <plurals name="visitas_contador">
+        <item quantity="one">%1$d visita</item>
+        <item quantity="other">%1$d visitas</item>
+    </plurals>
     <string name="editar_resena">Editar reseña</string>
     <string name="confirmar_edicion">¿Guardar los cambios en esta reseña?</string>
     <string name="confirmar_borrar">¿Eliminar esta reseña y su contador de visitas?</string>

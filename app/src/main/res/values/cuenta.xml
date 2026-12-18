@@ -6,7 +6,6 @@
     <string name="guardar_perfil">Guardar perfil</string>
     <string name="guardado">Perfil actualizado</string>
     <string name="editar_perfil">Editar perfil</string>
-    <string name="resumen">%1$s\n%2$s</string>
     <string name="titulo_inicio">Mis restaurantes</string>
     <string name="ritmo">%1$s · %2$s</string>
 </resources>

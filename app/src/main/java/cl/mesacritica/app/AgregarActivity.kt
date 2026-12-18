@@ -40,7 +40,9 @@ class AgregarActivity : Pantalla(R.layout.activity_agregar) {
                     campo(R.id.edtRestaurante).setText(dato.restaurante)
                     campo(R.id.comentarioNuevo).setText(dato.comentario)
                     campo(R.id.direccion).setText(dato.direccion)
-                    campo(R.id.precio).setText(dato.precio?.toString().orEmpty())
+                    campo(R.id.precio).setText(dato.precio?.let {
+                        String.format(Locale.ROOT, "%d", it)
+                    }.orEmpty())
                     categorias.setSelection(opciones.indexOf(dato.categoria).coerceAtLeast(0))
                     nota.rating = dato.estrellas?.toFloat() ?: 0f
                     fechaVista.text = dato.fecha.ifBlank { getString(R.string.fecha) }

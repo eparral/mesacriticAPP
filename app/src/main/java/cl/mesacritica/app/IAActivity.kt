@@ -65,7 +65,7 @@ class IAActivity : AppCompatActivity() {
                     .generativeModel(getString(R.string.ia_modelo))
                 val prompt = getString(R.string.ia_instruccion, ocultarContactos(pregunta), datos)
                 val respuesta = modelo.generateContent(prompt).text.orEmpty().trim()
-                salida.text = if (respuesta == "0") "No hay coincidencias entre tus reseñas."
+                salida.text = if (respuesta == "0") getString(R.string.ia_sin_coincidencias)
                     else formatear(respuesta, lista)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
