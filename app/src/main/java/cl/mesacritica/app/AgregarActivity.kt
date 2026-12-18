@@ -9,6 +9,7 @@ import androidx.core.widget.doAfterTextChanged
 import com.google.firebase.auth.FirebaseAuth
 
 import android.app.DatePickerDialog
+import com.google.android.gms.tasks.Task
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.SimpleDateFormat
 import java.util.*
@@ -92,8 +93,12 @@ class AgregarActivity : Pantalla(R.layout.activity_agregar) {
         }
         if (categorias.selectedItemPosition == 0) return aviso(R.string.categoria)
         if (nota.rating < 1) return aviso(R.string.falta_estrellas)
-        val precio = texto(R.id.precio).toLongOrNull()
-        if (precio == null || precio <= 0) return aviso(R.string.precio_invalido)
+        val precio = texto(R.id.precio).toIntOrNull()
+        if (precio == null || precio <= 0) {
+            campo(R.id.precio).error = getString(R.string.precio_invalido)
+            campo(R.id.precio).requestFocus()
+            return
+        }
         if (fechaVista.text == getString(R.string.fecha)) return aviso(R.string.fecha)
         val datos = mapOf<String, Any>(
             "restaurante" to texto(R.id.edtRestaurante), "categoria" to categorias.selectedItem.toString(),
@@ -109,12 +114,17 @@ class AgregarActivity : Pantalla(R.layout.activity_agregar) {
         val visitas = misVisitas() ?: return finish()
         guardarBoton.isEnabled = false
         guardarBoton.setText(R.string.guardando)
-        val tarea = id?.let { visitas.document(it).update(datos) }
-            ?: visitas.document().set(datos + ("visitas" to 1L))
+        val tarea: Task<*> = id?.let { visitas.document(it).update(datos) }
+            ?: visitas.add(datos + ("visitas" to 0L))
         tarea.addOnCompleteListener {
-            if (it.isSuccessful) finish()
-            else {
-                aviso(R.string.fallo)
+            if (isFinishing || isDestroyed) return@addOnCompleteListener
+            if (it.isSuccessful) {
+                aviso(R.string.es3_resena_guardada)
+                finish()
+            } else {
+                Toast.makeText(this, getString(R.string.es3_error_guardado,
+                    it.exception?.localizedMessage ?: getString(R.string.fallo)),
+                    Toast.LENGTH_LONG).show()
                 guardarBoton.isEnabled = true
                 guardarBoton.setText(R.string.guardar)
             }

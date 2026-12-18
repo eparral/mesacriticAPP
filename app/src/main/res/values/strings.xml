@@ -19,9 +19,6 @@
     <string name="agregar">Agregar reseña</string>
     <string name="asistente">Asistente IA</string>
     <string name="salir">Cerrar sesión</string>
-    <string name="resena_uno">La Terraza Verde — 5/5</string>
-    <string name="resena_dos">Sabores del Sur — 4/5</string>
-    <string name="resena_tres">Rincón del Puerto — 3/5</string>
     <string name="ver_detalle">Ver detalle</string>
     <string name="agregar_titulo">Nueva reseña</string>
     <string name="restaurante">Nombre del restaurante</string>
@@ -30,9 +27,6 @@
     <string name="guardar">Guardar reseña</string>
     <string name="cancelar">Cancelar</string>
     <string name="detalle_titulo">Detalle de reseña</string>
-    <string name="detalle_nombre">La Terraza Verde</string>
-    <string name="detalle_puntaje">Calificación: 5 de 5</string>
-    <string name="detalle_descripcion">Muy buena atención, ambiente agradable y platos sabrosos. Volvería a visitarlo.</string>
     <string name="editar">Editar</string>
     <string name="eliminar">Eliminar</string>
     <string name="ia_titulo">Recomendaciones con IA</string>
@@ -53,4 +47,7 @@
     <string name="nombre_restaurante_ejemplo">Ejemplo: La Terraza Verde</string>
     <string name="puntaje_ejemplo">Ejemplo: 5</string>
     <string name="comentario_ejemplo">Escribe tu comentario</string>
+    <string name="es3_resena_guardada">Reseña guardada correctamente.</string>
+    <string name="es3_resena_eliminada">Reseña eliminada correctamente.</string>
+    <string name="es3_error_guardado">No se pudo guardar: %1$s</string>
 </resources>

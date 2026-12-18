@@ -1,6 +1,9 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
     match /usuarios/{uid} {
       function propietario() {
         return request.auth != null && request.auth.uid == uid;
@@ -21,7 +24,7 @@ service cloud.firestore {
               'direccion','precio','fecha','estrellas','favorito'])
             && texto(d.restaurante, 100) && texto(d.comentario, 600)
             && d.categoria is string && d.categoria.size() <= 50
-            && d.visitas is int && d.visitas >= 1
+            && d.visitas is int && d.visitas >= 0
             && d.get('favorito', false) is bool
             && texto(d.get('direccion', '-'), 100)
             && d.get('precio', 1) is int && d.get('precio', 1) > 0 && d.get('precio', 1) <= 999999999
@@ -31,7 +34,7 @@ service cloud.firestore {
         }
         allow read, delete: if propietario();
         allow create: if propietario() && valida(request.resource.data)
-          && request.resource.data.visitas == 1;
+          && request.resource.data.visitas == 0;
         allow update: if propietario() && valida(request.resource.data)
           && (request.resource.data.visitas == resource.data.visitas ||
              (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visitas'])

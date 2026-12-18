@@ -7,8 +7,8 @@ import java.text.NumberFormat
 import java.util.Locale
 
 data class Visita(
-    val restaurante: String, val comentario: String, val visitas: Long,
-    val categoria: String, val id: String, val direccion: String,
+    val id: String, val restaurante: String, val comentario: String, val visitas: Long,
+    val categoria: String, val direccion: String,
     val precio: Long?, val fecha: String, val estrellas: Int?, val favorito: Boolean
 ) {
     val foto get() = when (categoria) {
@@ -38,8 +38,8 @@ fun misVisitas() = miPerfil()?.collection("visitas")
 
 fun DocumentSnapshot.visita(): Visita? {
     val nombre = getString("restaurante") ?: return null
-    return Visita(nombre, getString("comentario").orEmpty(), getLong("visitas") ?: 1L,
-        getString("categoria").orEmpty(), id, getString("direccion").orEmpty(),
+    return Visita(id, nombre, getString("comentario").orEmpty(), getLong("visitas") ?: 0L,
+        getString("categoria").orEmpty(), getString("direccion").orEmpty(),
         getLong("precio"), getString("fecha").orEmpty(),
         getLong("estrellas")?.toInt()?.takeIf { it in 1..5 }, getBoolean("favorito") == true)
 }

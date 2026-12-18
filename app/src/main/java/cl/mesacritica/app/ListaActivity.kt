@@ -16,6 +16,7 @@ import com.google.firebase.firestore.*
 
 class ListaActivity : Pantalla(R.layout.activity_lista) {
     private var escucha: ListenerRegistration? = null
+    private var cicloLectura = 0
     private var perfil: ListenerRegistration? = null
     private var datos = emptyList<Visita>()
     private var categoria: String? = null
@@ -76,12 +77,30 @@ class ListaActivity : Pantalla(R.layout.activity_lista) {
             val nombre = doc?.getString("nombre") ?: usuario.email.orEmpty().substringBefore('@')
             findViewById<TextView>(R.id.saludo).text = getString(R.string.hola, nombre.substringBefore(' '))
         }
-        escucha = misVisitas()?.addSnapshotListener { resultado, error ->
-            fallo = error != null
-            datos = resultado?.documents.orEmpty().mapNotNull { it.visita() }
-                .sortedBy { it.restaurante.lowercase() }
-            filtrar()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val consulta = misVisitas()?.orderBy("restaurante") ?: return finish()
+        val ciclo = ++cicloLectura
+        consulta.get().addOnCompleteListener { tarea ->
+            if (ciclo != cicloLectura || isFinishing || isDestroyed) return@addOnCompleteListener
+            mostrarResultados(if (tarea.isSuccessful) tarea.result else null,
+                !tarea.isSuccessful)
+            // Mantiene los cambios de visitas y favoritos visibles en tiempo real.
+            escucha = consulta.addSnapshotListener { resultado, error ->
+                if (ciclo == cicloLectura && !isFinishing && !isDestroyed) {
+                    mostrarResultados(resultado, error != null)
+                }
+            }
         }
+    }
+
+    private fun mostrarResultados(resultado: QuerySnapshot?, error: Boolean) {
+        fallo = error
+        datos = resultado?.documents.orEmpty().mapNotNull { it.visita() }
+            .sortedBy { it.restaurante.lowercase() }
+        filtrar()
     }
 
     private fun filtrar() {
@@ -104,8 +123,14 @@ class ListaActivity : Pantalla(R.layout.activity_lista) {
         adaptador.submitList(filas)
     }
 
-    override fun onStop() {
+    override fun onPause() {
+        cicloLectura++
         escucha?.remove()
+        escucha = null
+        super.onPause()
+    }
+
+    override fun onStop() {
         perfil?.remove()
         super.onStop()
     }

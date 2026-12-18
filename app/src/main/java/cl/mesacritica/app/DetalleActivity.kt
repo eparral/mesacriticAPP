@@ -14,6 +14,7 @@ import com.google.firebase.firestore.ListenerRegistration
 
 class DetalleActivity : Pantalla(R.layout.activity_detalle) {
     private var actual: Visita? = null
+    private var eliminando = false
     private var escucha: ListenerRegistration? = null
 
     override fun onStart() {
@@ -23,6 +24,7 @@ class DetalleActivity : Pantalla(R.layout.activity_detalle) {
         escucha = documento.addSnapshotListener { snapshot, error ->
             val dato = snapshot?.visita()
             if (dato == null) {
+                if (eliminando) return@addSnapshotListener
                 if (error != null) aviso(R.string.fallo)
                 finish()
             } else mostrar(dato)
@@ -70,8 +72,18 @@ class DetalleActivity : Pantalla(R.layout.activity_detalle) {
         val documento = misVisitas()?.document(actual?.id ?: return) ?: return
         MaterialAlertDialogBuilder(this).setMessage(R.string.confirmar_borrar)
             .setPositiveButton(R.string.eliminar) { _, _ ->
-                documento.delete().addOnFailureListener {
-                    Toast.makeText(applicationContext, R.string.fallo, Toast.LENGTH_LONG).show()
+                eliminando = true
+                view.isEnabled = false
+                documento.delete().addOnCompleteListener { tarea ->
+                    if (isFinishing || isDestroyed) return@addOnCompleteListener
+                    if (tarea.isSuccessful) {
+                        aviso(R.string.es3_resena_eliminada)
+                        finish()
+                    } else {
+                        eliminando = false
+                        view.isEnabled = true
+                        aviso(R.string.fallo)
+                    }
                 }
             }.setNegativeButton(R.string.cancelar, null).show()
     }
