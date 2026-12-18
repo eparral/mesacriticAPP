@@ -10,7 +10,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
 import kotlinx.coroutines.launch
-import org.json.JSONArray
+import com.google.firebase.firestore.Source
 import org.json.JSONObject
 
 class IAActivity : AppCompatActivity() {
@@ -27,14 +27,19 @@ class IAActivity : AppCompatActivity() {
         val campo = findViewById<EditText>(R.id.edtPregunta)
         val pregunta = campo.text.toString().trim()
         if (pregunta.isEmpty()) {
-            campo.error = "Escribe una consulta"
+            campo.error = getString(R.string.es3_consulta_vacia)
             campo.requestFocus()
             return
         }
+        leerResenas(pregunta, view)
+    }
+
+    private fun leerResenas(pregunta: String, view: View) {
         val datos = misVisitas() ?: return finish()
         view.isEnabled = false
         salida.setText(R.string.ia_leyendo)
-        datos.get().addOnCompleteListener { tarea ->
+        // SERVER evita que una consulta sin internet use una lista desactualizada.
+        datos.get(Source.SERVER).addOnCompleteListener { tarea ->
             if (isFinishing || isDestroyed) return@addOnCompleteListener
             val lista = if (tarea.isSuccessful) tarea.result.documents.mapNotNull { it.visita() }
                 else emptyList()
@@ -49,14 +54,16 @@ class IAActivity : AppCompatActivity() {
         salida.setText(R.string.ia_pensando)
         lifecycleScope.launch {
             try {
-                val datos = JSONArray()
-                lista.forEachIndexed { i, v ->
-                    datos.put(JSONObject().put("numero", i + 1).put("nombre", v.restaurante)
-                        .put("categoria", v.categoria).put("comentario", v.comentario))
-                }
+                val datos = lista.mapIndexed { i, v ->
+                    JSONObject().put("numero", i + 1)
+                        .put("nombre", ocultarContactos(v.restaurante))
+                        .put("categoria", ocultarContactos(v.categoria))
+                        .put("comentario", ocultarContactos(v.comentario))
+                        .put("visitas", v.visitas).toString()
+                }.joinToString("\n")
                 val modelo = Firebase.ai(backend = GenerativeBackend.googleAI())
                     .generativeModel(getString(R.string.ia_modelo))
-                val prompt = getString(R.string.ia_instruccion, pregunta, datos.toString())
+                val prompt = getString(R.string.ia_instruccion, ocultarContactos(pregunta), datos)
                 val respuesta = modelo.generateContent(prompt).text.orEmpty().trim()
                 salida.text = if (respuesta == "0") "No hay coincidencias entre tus reseñas."
                     else formatear(respuesta, lista)
@@ -68,6 +75,14 @@ class IAActivity : AppCompatActivity() {
                 boton.isEnabled = true
             }
         }
+    }
+
+    // Evita enviar correos, teléfonos y RUT con formato habitual en texto libre.
+    private fun ocultarContactos(texto: String): String {
+        return texto
+            .replace(Regex("""[\w.+%-]+@[\w.-]+\.[A-Za-z]{2,}"""), "[dato omitido]")
+            .replace(Regex("""\b\d{1,2}\.\d{3}\.\d{3}-[\dKk]\b|\b\d{7,8}-[\dKk]\b"""), "[dato omitido]")
+            .replace(Regex("""(?<!\d)(?:\+?56[ -]?)?9(?:[ -]?\d){8}(?!\d)"""), "[dato omitido]")
     }
 
     private fun formatear(texto: String, lista: List<Visita>): String {
